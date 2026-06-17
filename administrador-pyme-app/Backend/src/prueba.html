@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Probar Backend en Navegador</title>
+</head>
+<body>
+    <h2>Prueba de Registro (Register)</h2>
+    <button onclick="enviarRegistro()">Presiona aquí para registrar usuario</button>
+    <p id="resultado" style="font-weight: bold; margin-top: 20px; color: blue;"></p>
+
+    <script>
+        function enviarRegistro() {
+            const mensajePantalla = document.getElementById("resultado");
+            mensajePantalla.innerText = "🔄 Enviando datos al servidor...";
+
+            fetch('http://127.0.0', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: 'test_navegador@pyme.com',
+                    password: 'Password123',
+                    name: 'Usuario Navegador',
+                    company: 'Prueba SA'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                mensajePantalla.style.color = "green";
+                mensajePantalla.innerText = "✅ Respuesta: " + JSON.stringify(data);
+            })
+            .catch(err => {
+                console.error(err);
+                mensajePantalla.style.color = "red";
+                mensajePantalla.innerText = "❌ Error de conexión. Revisa que el backend esté encendido.";
+            });
+        }
+    </script>
+</body>
+</html>

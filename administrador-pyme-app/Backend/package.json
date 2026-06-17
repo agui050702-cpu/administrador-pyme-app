@@ -9,19 +9,23 @@
     "start": "node dist/app.js"
   },
   "dependencies": {
+    "@prisma/client": "^5.22.0",
     "axios": "latest",
-    "bcryptjs": "latest",
+    "bcryptjs": "^3.0.3",
     "cors": "latest",
     "dotenv": "latest",
     "express": "latest",
-    "jsonwebtoken": "latest",
+    "jsonwebtoken": "^9.0.3",
     "nodemailer": "latest",
     "qrcode": "latest"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.19",
     "@types/express": "latest",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "latest",
+    "prisma": "^5.22.0",
     "ts-node": "latest",
     "ts-node-dev": "latest",
     "typescript": "latest"

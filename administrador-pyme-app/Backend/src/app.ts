@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import authRoutes from './routes/authRoutes';
 
 dotenv.config();
 
@@ -12,14 +13,16 @@ app.use(cors());
 app.use(express.json());
 
 // Ruta de prueba
-app.get('/api/health', (req, res) => {
-  res.json({ message: 'Backend funcionando ✅', timestamp: new Date() });
-});
+app.use("/api/auth", authRoutes);
+
+//Health Check
+app.get("/api/health", (req, res) => {
+    res.json({message: "Backend funcionando correctamente", timestamp: new Date()});
+})
 
 // Iniciar servidor
 app.listen(PORT, () => {
   console.log(`✅ Servidor corriendo en http://localhost:${PORT}`);
-  console.log(`✅ Prueba: http://localhost:${PORT}/api/health`);
 });
 
 export default app;

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@prisma-client": ["./src/generated/prisma/index.d.ts"],
+      "@prisma-client/*": ["./src/generated/prisma/*"]
+    }
+  }
+}
