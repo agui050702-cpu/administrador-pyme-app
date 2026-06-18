@@ -18,4 +18,113 @@ model User {
   password  String  // 👈 Esto habilita permanentemente la propiedad .password
   name      String?
   company   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+//Relaciones
+  tasks         Task[]
+  clients       Client[]
+  invoices      Invoice[]
+  appointments  Appointment[]
+  documents     Document[]
 }
+
+model Task{
+  id            String      @id @default(cuid())
+  title         String
+  description   String?
+  status        String      @default("PENDING") // PENDING, COMPLETED
+  priority      String      @default("MEDIUM") //  LOW, MEDIUM, HIGH
+  dueDate       DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  userId        Int 
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Client{
+  id            String      @id @default(cuid())
+  name          String      
+  email         String?
+  phone         String?
+  nif           String?     // NIF/CIF 
+  address       String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  invoices      Invoice[]
+  appointments  Appointment[]
+}
+
+model Invoice{
+  id            String      @id @default(cuid())
+  invoiceNumber String      @unique
+  invoiceDate   DateTime    @default(now())
+  dueDate       DateTime?
+  status        String      @default("DRAFT") // DRAFT, SEND, PAID
+  subtotal      Float
+  taxAmount     Float       // 21% IVA 
+  total         Float
+  qrCode        String?     // VeriFACTU
+  haciendaSent  Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  clientId      String
+  client        Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  item          InvoiceItem[]
+}
+
+model InvoiceItem{
+  id            String      @id @default(cuid())
+  concept       String      // Descripción del servicio/producto
+  quantity      Int
+  unitPrice     Float
+  tax           Float       //porcentaje(ej:21)
+  amount        Float       //Cantidad * Precio
+  createdAt     DateTime    @default(now())
+
+  invoiceId     String
+  invoice       Invoice     @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model Appointment{
+  id            String      @id @default(cuid())
+  title         String
+  description   String?
+  startTime     DateTime
+  endTime       DateTime?
+  location      String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  clientId      String?     // Opcional
+  client        Client?     @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Document{
+  id              String      @id @default(cuid())
+  fileName        String
+  fileUrl         String?
+  extractedText   String?     // Del OCR
+  classification  String?     // Clasificacion IVA
+  supplier        String?
+  amount          Float?
+  uploadedAt      DateTime    @default(now())
+  processedAt     DateTime?
+  createdAt       DateTime    @default(now())
+
+  userId          Int
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
