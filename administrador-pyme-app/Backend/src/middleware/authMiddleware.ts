@@ -9,7 +9,7 @@ export const authMiddleware = (req: any, res: any, next: any) => {
         }
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET || "secret");
-        req.userId = (decoded as any).userId;
+        req.user = { id: (decoded as any).userId };
         next();
 
     }catch (error){

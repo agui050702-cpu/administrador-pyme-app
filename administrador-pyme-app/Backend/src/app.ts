@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes';
+import taskRoutes from './routes/taskRoutes';
 
 dotenv.config();
 
@@ -14,7 +15,7 @@ app.use(express.json());
 
 // Ruta de prueba
 app.use("/api/auth", authRoutes);
-
+app.use("/api/tasks", taskRoutes);
 //Health Check
 app.get("/api/health", (req, res) => {
     res.json({message: "Backend funcionando correctamente", timestamp: new Date()});
