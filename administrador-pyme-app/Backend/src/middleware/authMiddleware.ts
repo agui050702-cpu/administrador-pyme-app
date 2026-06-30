@@ -1,6 +1,13 @@
+import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
-export const authMiddleware = (req: any, res: any, next: any) => {
+export interface AuthenticatedRequest extends Request {
+    user?: {
+        id: number;
+    };
+}
+
+export const authMiddleware = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
     try{
         const token = req.headers.authorization?.split(" ")[1];
 
